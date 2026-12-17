@@ -1,0 +1,35 @@
+import { lazy, Suspense, useRef } from 'react'
+import { gsap, useGSAP } from '../animations/gsapAnimations'
+import { Heading, Reveal, Tag } from './ui'
+
+const HeroRing = lazy(() => import('./HeroRing')) // keeps three.js out of the first download
+
+export default function HomeHero() {
+  const root = useRef(null)
+  const head = useRef(null)
+  const progress = useRef(0)
+  useGSAP(() => {
+    gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: {
+        trigger: root.current, start: 'top top', end: 'bottom bottom', scrub: true,
+        onUpdate: (self) => { progress.current = self.progress },
+      },
+    })
+      .to(head.current, { y: () => -window.innerHeight * 0.55, duration: 0.3 }, 0)
+      .to(head.current, { autoAlpha: 0, duration: 0.22 }, 0.05)
+      .to({}, { duration: 0.7 }, 0.3)
+  })
+  return (
+    <section className="home-hero" ref={root}>
+      <div className="home-hero-sticky">
+        <Suspense fallback={null}><HeroRing progress={progress} head={head} /></Suspense>
+        <div className="home-hero-head container" ref={head}>
+          <Tag>Video marketing agency</Tag>
+          <Heading as="h1" size="" text={'Video that\ndrives growth'} delay={0.3} />
+          <Reveal delay={0.7}><p className="lead">We create strategic films for ads, landing pages and product launches, designed to turn attention into action.</p></Reveal>
+        </div>
+      </div>
+    </section>
+  )
+}

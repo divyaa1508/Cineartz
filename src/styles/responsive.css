@@ -1,0 +1,25 @@
+/* Adjustments that concern the whole site. Component-specific breakpoints sit next to each component. */
+@media (max-width: 360px) {
+  :root { --gutter: 16px; }
+  .nav-wrap, .curtain-wrap { padding-inline: 10px; }
+  .nav-bar { gap: 6px; padding-left: 12px; }
+  .nav-cta { padding-inline: 9px; font-size: 10px; letter-spacing: .03em; }
+}
+
+/* 2K ultrawide and 4K screens */
+@media (min-width: 2200px) {
+  body { font-size: 18px; }
+  .container { max-width: 1720px; }
+  .display { font-size: clamp(96px, 5.4vw, 170px); }
+  .home-hero-head .display { font-size: clamp(96px, min(5.4vw, 11vh), 170px); }
+  .display.sm { font-size: clamp(76px, 4vw, 130px); }
+  .lead { max-width: 620px; }
+  .who-text { max-width: 1200px; font-size: 46px; }
+  .cta { max-width: 2400px; }
+  .btn { padding: 14px 20px; font-size: 14px; }
+  .nav { max-width: 640px; }
+  .nav.open { max-width: 1000px; }
+  .svc-card p, .checks li, .faq-a p, .footer-top p, .footer-col a { font-size: 18px; }
+  .faq-item button, .post h3 { font-size: 21px; }
+  .testi { max-width: 1280px; }
+}

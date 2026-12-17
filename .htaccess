@@ -1,0 +1,7 @@
+# Serves the WAMP build at http://localhost/cineartz/ (run `npm run build:wamp` first).
+RewriteEngine On
+RewriteBase /cineartz/
+RewriteRule ^dist-wamp/ - [L]
+RewriteCond %{DOCUMENT_ROOT}/cineartz/dist-wamp/$1 -f
+RewriteRule ^(.+)$ dist-wamp/$1 [L]
+RewriteRule ^ dist-wamp/index.html [L]

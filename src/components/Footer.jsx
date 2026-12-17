@@ -39,7 +39,7 @@ export default function Footer() {
             </div>
           )}
         </div>
-        <div className="footer-big" ref={big} aria-hidden="true"><div><Logo large /></div></div>
+        <div className="footer-big" ref={big} aria-hidden="true"><div className="footer-mark" style={{ '--logo': `url("${brand.logo}")` }} /></div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} {brand.name}. All rights reserved.</span>
           <Link to="/contact">Start a project</Link>

@@ -24,7 +24,7 @@ export default function BlogPost() {
         </header>
         <div className="container prose post-body">
           <p className="intro">{post.excerpt}</p>
-          {post.body.map(([title, text]) => <Reveal key={title} y={24}><h2>{title}</h2><p>{text}</p></Reveal>)}
+          {post.body.map(([title, text]) => <Reveal className="prose-row" key={title} y={24}><h2>{title}</h2><p>{text}</p></Reveal>)}
         </div>
       </article>
       <section className="section">

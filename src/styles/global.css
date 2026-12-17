@@ -27,7 +27,7 @@ ul { list-style: none; }
 .skip-link:focus { top: 12px; }
 
 .container { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: var(--gutter); }
-.section { padding-block: 110px; }
+.section { padding-block: 80px; }
 .section-head { margin-bottom: 56px; }
 .center { text-align: center; }
 
@@ -67,5 +67,6 @@ ul { list-style: none; }
 .has-cursor body, .has-cursor a, .has-cursor button { cursor: none; }
 .has-cursor dialog, .has-cursor dialog button { cursor: auto; }
 
-@media (max-width: 960px) { :root { --gutter: 20px; } .section { padding-block: 80px; } .section-head { margin-bottom: 40px; } }
+@media (max-width: 960px) { :root { --gutter: 20px; } .section { padding-block: 60px; } .section-head { margin-bottom: 36px; } }
+@media (max-width: 620px) { .section { padding-block: 46px; } .section-head { margin-bottom: 30px; } .btn { padding-block: 13px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; } }

@@ -12,7 +12,8 @@ const SLOT = (Math.PI * 2) / COUNT
 const WIDTH = RADIUS * SLOT * 0.93
 const HEIGHT = WIDTH * 0.75
 const CENTRE = 0.59 // where the middle of the cards rests, as a share of the screen height
-const SCROLL_CARDS = 5 // how many cards pass while the section scrolls
+const PHONE_TALL = 1.6 // phones: cards grow up to this much taller to fill the space below the headline
+const SCROLL_CARDS = 5 // how many cards pass while the section scrolls (3 on phones)
 // Cards drift from left to right without stopping, in cards per second.
 const DRIFT_SPEED = 0.042
 
@@ -31,13 +32,14 @@ const fragmentShader = /* glsl */ `
   uniform vec2 uSize;
   uniform float uOpacity;
   uniform float uHover;
+  uniform float uCrop;
   varying vec2 vUv;
   void main() {
     vec2 q = abs(vUv - 0.5) * uSize - uSize * 0.5 + 0.14;
     float d = length(max(q, 0.0)) - 0.14;
     float aa = fwidth(d);
     float alpha = 1.0 - smoothstep(-aa, aa, d);
-    vec3 color = texture2D(uMap, (vUv - 0.5) * (1.0 - 0.05 * uHover) + 0.5).rgb;
+    vec3 color = texture2D(uMap, (vUv - 0.5) * vec2(uCrop, 1.0) * (1.0 - 0.05 * uHover) + 0.5).rgb;
     gl_FragColor = vec4(color, alpha * uOpacity);
   }
 `
@@ -74,7 +76,7 @@ export default function HeroRing({ progress, head }) {
         vertexShader, fragmentShader, side: DoubleSide, transparent: true,
         uniforms: {
           uMap: { value: null }, uSize: { value: new Vector2(WIDTH, HEIGHT) },
-          uOpacity: { value: 0 }, uHover: { value: 0 },
+          uOpacity: { value: 0 }, uHover: { value: 0 }, uCrop: { value: 1 },
         },
       })
       const mesh = new Mesh(geometry, material)
@@ -83,7 +85,7 @@ export default function HeroRing({ progress, head }) {
       holder.rotation.y = i * SLOT // the next card waits on the left
       holder.add(mesh)
       ring.add(holder)
-      loader.load(img(name, window.innerWidth < 700), (texture) => {
+      loader.load(img(name), (texture) => {
         texture.minFilter = LinearFilter
         texture.generateMipmaps = false
         material.uniforms.uMap.value = texture
@@ -95,6 +97,7 @@ export default function HeroRing({ progress, head }) {
 
     let width = 0
     let height = 0
+    let phone = false
     let startShift = 0 // how far below its resting place the ring sits on page load, as a share of the height
     const resize = () => {
       width = el.clientWidth
@@ -102,18 +105,28 @@ export default function HeroRing({ progress, head }) {
       if (!width || !height) return
       renderer.setSize(width, height)
       // Fix the horizontal view angle, so cards keep their size relative to the screen width.
-      const half = width < 700 ? 0.31 : 0.6
+      phone = width < 700
+      const half = phone ? 0.31 : 0.6
       const halfV = half / (width / height)
+      const headBottom = head.current ? head.current.offsetTop + head.current.offsetHeight : height * 0.5
+      const flatHeight = (HEIGHT / 2 / RADIUS / halfV) * 1.04 * height // of a 4:3 card, in pixels
+      const space = height - headBottom - 64 // below the headline on phones, without margins
+      const tall = phone ? Math.min(Math.max(space / flatHeight, 1), PHONE_TALL) : 1
+      cards.forEach((card) => {
+        card.scale.y = tall
+        card.material.uniforms.uSize.value.y = HEIGHT * tall
+        card.material.uniforms.uCrop.value = 1 / tall
+      })
       camera.aspect = width / height
       camera.fov = (Math.atan(halfV) * 360) / Math.PI
       camera.updateProjectionMatrix()
 
       // Place the cards just below the headline, but always keep a good part of them on screen.
-      const cardHalf = ((HEIGHT / 2 / RADIUS / halfV) * 1.04 * height) / 2
+      const cardHalf = (flatHeight * tall) / 2
       const gap = Math.min(Math.max(height * 0.08, 44), 80)
-      const headBottom = head.current ? head.current.offsetTop + head.current.offsetHeight : height * 0.5
       const top = Math.min(headBottom + gap, height * 0.76)
       startShift = Math.max((top + cardHalf) / height - CENTRE, 0)
+      if (phone) startShift = (headBottom + 32 + Math.max(space, cardHalf * 2) / 2) / height - CENTRE
     }
     const observer = new ResizeObserver(resize)
     observer.observe(el)
@@ -175,11 +188,11 @@ export default function HeroRing({ progress, head }) {
       const p = progress.current
       if (!drag && !reducedMotion) drifted += (Math.min(delta, 100) / 1000) * DRIFT_SPEED
 
-      scrolled += (clamp01((p - 0.05) / 0.9) * SCROLL_CARDS - scrolled) * 0.12
+      scrolled += (clamp01((p - 0.05) / 0.9) * (phone ? 3 : SCROLL_CARDS) - scrolled) * 0.12
       ring.rotation.y = -(scrolled + drifted + move.steps + intro.turn) * SLOT
 
       camera.position.z = intro.depth
-      const rise = 1 - clamp01(p / 0.3)
+      const rise = phone ? 1 : 1 - clamp01(p / 0.3) // on phones the cards stay below the headline
       camera.setViewOffset(width, height, 0, -height * (CENTRE - 0.5 + startShift * rise), width, height)
       camera.updateMatrixWorld()
       scene.updateMatrixWorld()

@@ -22,12 +22,9 @@ export default function ProjectCard({ project, index }) {
     <Reveal className="proj" delay={(index % 2) * 0.12} y={70}>
       <Link ref={card} to={`/project/${project.slug}`} className="proj-card" onPointerMove={onMove} onPointerLeave={onLeave}>
         <Img className="proj-img" name={project.image} />
-        <Img className="glitch glitch-r" name={project.image} alt="" />
-        <Img className="glitch glitch-c" name={project.image} alt="" />
         <h3 className="proj-title">{project.title}</h3>
         <span className="proj-btn" ref={label} aria-hidden="true"><span className="btn">View project</span></span>
       </Link>
-      <div className="proj-meta"><span>{project.category}</span><span>Concept</span></div>
     </Reveal>
   )
 }

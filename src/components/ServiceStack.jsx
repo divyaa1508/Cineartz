@@ -11,15 +11,16 @@ export default function ServiceStack() {
   useGSAP(() => {
     if (reducedMotion) return
     const cards = gsap.utils.toArray('.svc-card')
+    gsap.set(cards, { filter: 'brightness(1)' })
     gsap.to(cards, {
-      scale: (i) => 1 - (cards.length - i) * 0.03, opacity: 0.55, ease: 'none',
+      scale: (i) => 1 - (cards.length - i) * 0.03, filter: 'brightness(0.55)', ease: 'none',
       scrollTrigger: { trigger: root.current, start: 'bottom 60%', end: 'bottom top', scrub: true },
     })
   }, { scope: root })
   return (
     <div className="container svc-stack" ref={root}>
       {services.map((s, i) => (
-        <div className="svc-card-wrap" key={s.slug} style={{ top: 90 + i * 18 }}>
+        <div className="svc-card-wrap" key={s.slug} style={{ '--i': i }}>
           <article className="svc-card">
             <div>
               <h3>{s.title}</h3>

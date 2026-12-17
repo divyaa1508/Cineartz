@@ -1,5 +1,5 @@
 import { lazy, Suspense, useRef } from 'react'
-import { gsap, useGSAP } from '../animations/gsapAnimations'
+import { gsap, ScrollTrigger, useGSAP } from '../animations/gsapAnimations'
 import { Heading, Reveal, Tag } from './ui'
 
 const HeroRing = lazy(() => import('./HeroRing')) // keeps three.js out of the first download
@@ -9,16 +9,20 @@ export default function HomeHero() {
   const head = useRef(null)
   const progress = useRef(0)
   useGSAP(() => {
-    gsap.timeline({
-      defaults: { ease: 'none' },
-      scrollTrigger: {
-        trigger: root.current, start: 'top top', end: 'bottom bottom', scrub: true,
-        onUpdate: (self) => { progress.current = self.progress },
-      },
+    ScrollTrigger.create({
+      trigger: root.current, start: 'top top', end: 'bottom bottom',
+      onUpdate: (self) => { progress.current = self.progress },
     })
-      .to(head.current, { y: () => -window.innerHeight * 0.55, duration: 0.3 }, 0)
-      .to(head.current, { autoAlpha: 0, duration: 0.22 }, 0.05)
-      .to({}, { duration: 0.7 }, 0.3)
+    // Phones keep the headline above the cards, so the screen never looks empty while scrolling.
+    gsap.matchMedia().add('(min-width: 700px)', () => {
+      gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom bottom', scrub: true },
+      })
+        .to(head.current, { y: () => -window.innerHeight * 0.55, duration: 0.3 }, 0)
+        .to(head.current, { autoAlpha: 0, duration: 0.22 }, 0.05)
+        .to({}, { duration: 0.7 }, 0.3)
+    })
   })
   return (
     <section className="home-hero" ref={root}>

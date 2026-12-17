@@ -23,8 +23,8 @@ export default function ProjectDetail() {
       </section>
       <section className="section">
         <div className="container prose">
-          <Reveal><h2>The brief</h2><p>{p.brief}</p></Reveal>
-          <Reveal><h2>Our approach</h2><p>{p.approach}</p></Reveal>
+          <Reveal className="prose-row"><h2>The brief</h2><p>{p.brief}</p></Reveal>
+          <Reveal className="prose-row"><h2>Our approach</h2><p>{p.approach}</p></Reveal>
           <div className="stats-row">{p.stats.map(([v, s, l], i) => <Reveal className="stat-box" key={l} delay={i * 0.08}><b><Counter value={v} suffix={s} /></b><span>{l}</span></Reveal>)}</div>
           <div className="gallery">{p.gallery.map((g) => <Picture key={g} name={g} parallax={5} />)}</div>
           <div className="next-link"><Button to={`/project/${next.slug}`} className="ghost">Next: {next.title}</Button></div>

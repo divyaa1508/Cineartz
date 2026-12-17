@@ -13,6 +13,8 @@ export default function HowWeWork() {
     const layers = (name) => gsap.utils.toArray(`.how-${name} .how-layer`)
     const dots = gsap.utils.toArray('.how-dots i')
     let current = 0
+    const pin = root.current.querySelector('.how-sticky')
+    const pinTop = () => parseFloat(getComputedStyle(pin).top) || 0
     const groups = [
       { els: layers('title'), from: { y: 80 }, to: { y: 0 } },
       { els: layers('card'), from: { rotateX: -75, y: 140 }, to: { rotateX: 12, y: 0 } },
@@ -41,7 +43,7 @@ export default function HowWeWork() {
       current = next
     }
     ScrollTrigger.create({
-      trigger: root.current, start: 'top top', end: 'bottom bottom',
+      trigger: root.current, start: () => `top ${pinTop()}px`, end: () => `bottom ${pinTop() + pin.offsetHeight}px`,
       onUpdate: (self) => show(Math.min(steps.length - 1, Math.floor(self.progress * steps.length))),
     })
   }, { scope: root })

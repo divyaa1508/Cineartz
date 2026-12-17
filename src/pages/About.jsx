@@ -34,12 +34,12 @@ function Capabilities() {
 export default function About() {
   return (
     <>
-      <Seo title="About" description="CINEARTZ is a video agency with a marketing mind. We make films that look like cinema and work like advertising." />
+      <Seo title="About" description="CINEARTZ is a marketing agency with a love of cinema. We plan, film and publish videos, reels and ads that help your business grow." />
       <section className="hero">
         <div className="container">
           <Tag>About us</Tag>
           <Heading as="h1" size="" text={'We scale your\nbusiness'} delay={0.2} />
-          <Reveal delay={0.5}><p className="lead">CINEARTZ is a video agency with a marketing mind. We make films that look like cinema and work like advertising.</p></Reveal>
+          <Reveal delay={0.5}><p className="lead">CINEARTZ is a marketing agency with a love of cinema. We plan, film and publish videos, reels and ads that help your business grow.</p></Reveal>
           <div className="hero-row"><Picture name="pages/about-1" /><Picture name="pages/about-2" /><Picture name="pages/about-3" /></div>
         </div>
       </section>

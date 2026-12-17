@@ -3,12 +3,12 @@ import { useSearchParams } from 'react-router-dom'
 import { Mail, MapPin, Phone } from 'lucide-react'
 import Seo from '../components/Seo'
 import { Button, Heading, Reveal, Tag } from '../components/ui'
-import { contact, packages, services, social } from '../data/site'
+import { callLink, contact, packages, services, social } from '../data/site'
 
 // Only details that are filled in are shown.
 const cards = [
   contact.email && { icon: Mail, title: 'Email us', text: contact.email, href: `mailto:${contact.email}` },
-  contact.phone && { icon: Phone, title: 'Give us a call', text: contact.phone, href: `tel:${contact.phone.replace(/[^+\d]/g, '')}` },
+  contact.phone && { icon: Phone, title: 'Give us a call', text: contact.phone, href: callLink },
   contact.address && { icon: MapPin, title: 'Visit us', text: contact.address, href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contact.address)}` },
 ].filter(Boolean)
 
@@ -18,12 +18,15 @@ const messages = {
   sent: 'Thank you. Your message has been sent.',
   mail: 'Your email app should now be open with the message ready. Press send there to reach us.',
   error: `The message could not be sent.${contact.email ? ` Please email ${contact.email}.` : ' Please try again in a few minutes.'}`,
-  offline: 'This form is not connected to an inbox yet, so your message was not sent.',
+  offline: `This form is not connected to an inbox yet, so your message was not sent.${contact.phone ? ` Please call ${contact.phone}.` : ''}`,
 }
+
+const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())
+const isPhone = (v) => /^\+?[\d\s()-]+$/.test(v.trim()) && /^\d{10,15}$/.test(v.replace(/\D/g, ''))
 
 const rules = {
   name: (v) => (v.trim().length < 2 ? 'Please enter your name.' : ''),
-  email: (v) => (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Please enter a valid email address.'),
+  reach: (v) => (isEmail(v) || isPhone(v) ? '' : 'Please enter a valid email address or phone number.'),
   service: (v) => (v ? '' : 'Please choose a package or service.'),
   message: (v) => (v.trim().length < 10 ? 'Please write at least 10 characters.' : ''),
 }
@@ -67,7 +70,7 @@ export default function Contact() {
         return
       }
       const subject = data.subject || `Project enquiry: ${data.service}`
-      const body = `Name: ${data.name}\nEmail: ${data.email}\nInterested in: ${data.service}\n\n${data.message}`
+      const body = `Name: ${data.name}\nEmail or phone: ${data.reach}\nInterested in: ${data.service}\n\n${data.message}`
       window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
       setStatus('mail')
       return
@@ -77,7 +80,7 @@ export default function Contact() {
       const res = await fetch(contact.formEndpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, [isEmail(data.reach) ? 'email' : 'phone']: data.reach.trim() }),
       })
       if (!res.ok) throw new Error(res.statusText)
       form.reset()
@@ -94,11 +97,12 @@ export default function Contact() {
         <Tag>Contact</Tag>
         <Heading as="h1" size="" text="Get in touch" delay={0.2} />
         <Reveal delay={0.5}><p className="lead">Tell us what you are making and who it is for. A few lines are enough to start.</p></Reveal>
+        {callLink && <Reveal delay={0.6}><Button href={callLink} className="call-btn">Book a call</Button></Reveal>}
         <Reveal y={60} delay={0.2}>
           <form className="form-card" onSubmit={onSubmit} onInput={onInput} noValidate>
             <div className="form-grid">
               <Field label="Full name" name="name" error={errors.name}>{(p) => <input {...p} required autoComplete="name" placeholder="Full name" />}</Field>
-              <Field label="Email address" name="email" error={errors.email}>{(p) => <input {...p} type="email" required autoComplete="email" placeholder="Email address" />}</Field>
+              <Field label="Email or phone number" name="reach" error={errors.reach}>{(p) => <input {...p} required placeholder="Email or phone, any one" />}</Field>
               <Field label="Subject (optional)" name="subject">{(p) => <input {...p} placeholder="Subject" />}</Field>
               <Field label="Package or service" name="service" error={errors.service}>
                 {(p) => (

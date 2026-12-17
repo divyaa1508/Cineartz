@@ -7,7 +7,6 @@ import { packages, packageServices, pricingNotes } from '../data/site'
 import { Heading, Tag } from './ui'
 
 const COUNT = packages.length
-const PREMIUM = packages.findIndex((p) => p.recommended)
 const START = 1 // Social Growth opens in the centre: Starter left, Premium right
 
 function PackageCard({ pack }) {
@@ -52,7 +51,6 @@ export default function PricingCarousel({ titleAs = 'h2' }) {
     const state = { turn: 0, intro: reducedMotion ? 0 : 1.15, shown: reducedMotion ? 1 : 0 }
     const radius = { x: 0, z: 0 }
     let scrollTurn = 0
-    let exit = 0
     let rest = 0
     let single = false
 
@@ -60,21 +58,8 @@ export default function PricingCarousel({ titleAs = 'h2' }) {
       const position = START + state.turn + scrollTurn - state.intro
       cards.forEach((card, i) => {
         const pose = orbitPose(i, position, COUNT, radius, single)
-        let y = 0
-        let rotationX = 0
-        if (i === PREMIUM) {
-          // Leaving the section, Premium dives towards the next one instead of vanishing.
-          y = smooth(exit) * window.innerHeight * 0.5
-          rotationX = exit * -24
-          pose.x *= 1 - smooth(exit)
-          pose.rotationY *= 1 - exit
-          pose.opacity *= 1 - smooth((exit - 0.55) / 0.45)
-        } else {
-          pose.z -= exit * 320
-          pose.opacity *= 1 - smooth(exit / 0.7)
-        }
         pose.opacity *= state.shown
-        gsap.set(card, { ...pose, y, rotationX, visibility: pose.opacity > 0.01 ? 'visible' : 'hidden' })
+        gsap.set(card, { ...pose, visibility: pose.opacity > 0.01 ? 'visible' : 'hidden' })
       })
       setFront(wrap(Math.round(START + state.turn + scrollTurn), COUNT))
     }
@@ -84,7 +69,7 @@ export default function PricingCarousel({ titleAs = 'h2' }) {
       single = width < 860
       setSolo(single)
       // Desktop leaves room for the arrows at both sides.
-      const card = single ? Math.min(width, 440) : Math.min(Math.max((width - 120) / 2.78, 285), 400)
+      const card = single ? Math.min(width * 0.92, 380) : Math.min(Math.max((width - 120) / 2.78, 285), 400)
       el.style.setProperty('--card-w', `${card}px`)
       radius.z = single ? 260 : 150
       radius.x = single ? card * 0.75 : (card * 0.94 + 14) / (Math.sin(Math.PI / 1.5) * 0.88)
@@ -115,18 +100,12 @@ export default function PricingCarousel({ titleAs = 'h2' }) {
     if (!reducedMotion) {
       gsap.to(state, { intro: 0, shown: 1, duration: 1.7, ease: 'power3.out', onUpdate: render, scrollTrigger: { trigger: el, start: 'top 80%', once: true } })
       const media = gsap.matchMedia()
-      media.add({ pinned: '(min-width: 1200px) and (min-height: 640px)', free: 'not all and (min-width: 1200px) and (min-height: 640px)' }, ({ conditions }) => {
-        if (conditions.pinned) {
-          ScrollTrigger.create({
-            trigger: track.current, start: 'top top', end: 'bottom bottom',
-            onUpdate: (self) => { scrollTurn = smooth((self.progress - 0.3) / 0.4); render() },
-          })
-        }
+      media.add('(min-width: 1200px) and (min-height: 640px)', () => {
         ScrollTrigger.create({
-          trigger: track.current, start: conditions.pinned ? 'bottom 96%' : 'bottom 45%', end: conditions.pinned ? 'bottom 25%' : 'bottom top',
-          onUpdate: (self) => { exit = self.progress; render() },
+          trigger: track.current, start: 'top top', end: 'bottom bottom',
+          onUpdate: (self) => { scrollTurn = smooth((self.progress - 0.3) / 0.4); render() },
         })
-        return () => { scrollTurn = 0; exit = 0 }
+        return () => { scrollTurn = 0 }
       })
     }
 

@@ -43,13 +43,15 @@ export function Heading({ text, as: As = 'h2', size = 'sm', delay = 0 }) {
   )
 }
 
-export function Button({ to, children, className = '', icon = true, type = 'button', ...rest }) {
+/** `to` links to a page of the site, `href` to anything else (phone, email); without either it is a real button. */
+export function Button({ to, href, children, className = '', icon = true, type = 'button', ...rest }) {
   const inner = (
     <>
       {icon && <CornerDownRight size={13} strokeWidth={2.2} />}
       <span className="btn-label"><span>{children}</span><span aria-hidden="true">{children}</span></span>
     </>
   )
+  if (href) return <a href={href} className={`btn ${className}`} {...rest}>{inner}</a>
   return to
     ? <Link to={to} className={`btn ${className}`} {...rest}>{inner}</Link>
     : <button type={type} className={`btn ${className}`} {...rest}>{inner}</button>

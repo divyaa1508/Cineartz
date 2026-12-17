@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { TextAlignStart, X } from 'lucide-react'
 import { gsap, reducedMotion, useGSAP } from '../animations/gsapAnimations'
-import { navLinks, services } from '../data/site'
+import { callLink, navLinks, services } from '../data/site'
 import Img from './Img'
 import Logo from './Logo'
 import { Button } from './ui'
@@ -37,10 +37,12 @@ export default function Navbar() {
               {open ? 'Close' : 'Menu'}
             </button>
             <Link to="/" className="nav-logo" aria-label="CINEARTZ home"><Logo /></Link>
-            <Button to="/contact" className="nav-cta">Book a call</Button>
+            {pathname === '/contact' && callLink
+              ? <Button href={callLink} className="nav-cta">Book a call</Button>
+              : <Button to="/contact" className="nav-cta">Contact us</Button>}
           </div>
           <div id="nav-menu" className="nav-menu" inert={!open}>
-            <div className="nav-menu-clip">
+            <div className="nav-menu-clip" data-lenis-prevent>
               <div className="nav-menu-grid">
                 <div className="nav-links">
                   {navLinks.map((link) => (

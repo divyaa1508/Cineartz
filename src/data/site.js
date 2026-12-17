@@ -7,7 +7,7 @@ export const brand = {
   name: 'CINEARTZ',
   logo: `${base}logo/cineartz-wordmark.webp`,
   logoSmall: `${base}logo/cineartz-wordmark-small.webp`,
-  intro: 'We help brands get noticed, get understood and grow through video made for advertising.',
+  intro: 'CINEARTZ is a marketing agency. We help brands get noticed and grow with videos, reels, social media and paid ads.',
 }
 
 export const showreel = `${base}videos/showreel.mp4`
@@ -15,12 +15,15 @@ export const showreel = `${base}videos/showreel.mp4`
 // Fill these in to show them on the site. Anything left empty stays hidden.
 export const contact = {
   email: '',
-  phone: '',
+  phone: '+91 70411 28201',
   address: '',
   // URL of a form service (Formspree, your own PHP script...) that accepts a JSON POST.
   // Without it the form opens the visitor's email app, which needs `email` above.
   formEndpoint: '',
 }
+
+// Opens the phone's dialler with the number filled in.
+export const callLink = contact.phone && `tel:${contact.phone.replace(/[^+\d]/g, '')}`
 
 // Example: { label: 'Instagram', url: 'https://instagram.com/your-page' }
 export const social = []
@@ -50,7 +53,7 @@ export const services = [
   {
     slug: 'paid-social-media-ads',
     title: 'Paid social media ads',
-    desc: 'Short, thumb-stopping ads for Meta, TikTok and YouTube, shaped around the hook, the offer and the way each platform is watched.',
+    desc: 'Short, thumb-stopping ads for Instagram, Facebook and YouTube, shaped around the hook, the offer and the way each platform is watched.',
     points: ['Hook-first creative structure', 'Several variations to test', 'Native vertical formats'],
     overview: [
       'A paid ad has about three seconds to earn the next three. We write those seconds first, then build the rest of the film around a single offer.',
@@ -206,7 +209,7 @@ export const team = [
   { name: 'Edit and social', role: 'Cuts, captions and publishes', image: 'home/blog-3' },
 ]
 
-export const platforms = ['YouTube', 'Instagram', 'TikTok', 'LinkedIn', 'Facebook', 'Connected TV', 'Landing pages', 'Events']
+export const platforms = ['Instagram', 'Facebook', 'WhatsApp Business', 'YouTube', 'Google Business Profile', 'Connected TV', 'Landing pages', 'Events']
 
 // From the Social Premium package.
 export const numbers = [

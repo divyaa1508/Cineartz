@@ -5,14 +5,18 @@
 .nav-wrap { position: fixed; inset: 14px 0 auto; z-index: 100; display: flex; justify-content: center; padding-inline: 16px; pointer-events: none; }
 .nav { width: 100%; max-width: 520px; overflow: hidden; pointer-events: auto; background: #0e0e0eeb; backdrop-filter: blur(14px); border: 1px solid var(--line-2); border-radius: 28px; transition: max-width .7s var(--ease); }
 .nav.open { max-width: 820px; }
-.nav-bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; height: 54px; padding: 8px 8px 8px 20px; }
+.nav-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px; height: 54px; padding: 8px; }
 .nav-toggle { justify-self: start; display: inline-flex; align-items: center; gap: 8px; height: 100%; font-size: 13px; font-weight: 500; text-transform: uppercase; }
 .nav.open .nav-toggle { color: var(--accent); }
 .nav-logo { display: flex; align-items: center; justify-content: center; height: 26px; max-width: 170px; }
-.nav-cta { justify-self: end; height: 100%; border-radius: 20px; }
+/* Both sides are equally wide, so the logo has the same gap left and right whatever the button says. */
+.nav-toggle, .nav-cta { width: 136px; justify-content: center; padding-inline: 0; border-radius: 20px; }
+.nav-toggle { background: #1e1e1e; }
+.nav-cta { justify-self: end; height: 100%; }
 .nav-menu { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .6s var(--ease), opacity .4s; }
 .nav.open .nav-menu { grid-template-rows: 1fr; opacity: 1; }
 .nav-menu-clip { overflow: hidden; min-height: 0; }
+.nav.open .nav-menu-clip { max-height: calc(100vh - 90px); max-height: calc(100svh - 90px); overflow-y: auto; }
 .nav-menu-grid { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 10px; padding: 6px 12px 12px; }
 .nav-links { display: flex; flex-direction: column; justify-content: center; gap: 2px; min-height: 250px; padding: 22px 18px; border-radius: 18px; background: var(--accent); color: var(--accent-ink); }
 .nav-links a { display: flex; align-items: center; gap: 8px; padding-block: 3px; font: 500 17px var(--display); text-transform: uppercase; outline-color: var(--accent-ink); }
@@ -46,23 +50,25 @@
 .cta-action { z-index: 3; margin-top: -100vh; margin-top: -100svh; }
 .cta-action .display { visibility: hidden; }
 .cta-action .btn { pointer-events: auto; }
-.float-stage { position: sticky; top: 0; z-index: 1; height: 100vh; height: 100svh; overflow: clip; perspective: 1200px; pointer-events: none; }
-.float-stage + .cta-layer { margin-top: -100vh; margin-top: -100svh; }
-.float-layer { position: absolute; inset: 0; transform-style: preserve-3d; }
-.float-card { position: absolute; left: 50%; top: 50%; overflow: hidden; border-radius: 12px; box-shadow: 0 40px 80px -20px #000c; will-change: transform; }
+.float-stage { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.float-card { position: absolute; left: var(--x); top: var(--y); width: var(--w); overflow: hidden; border-radius: 12px; will-change: transform; }
+.float-card[data-depth='near'] { z-index: 1; border-radius: 16px; box-shadow: 0 30px 80px #000a; }
+.float-card[data-depth='middle'] { filter: brightness(.8); }
+.float-card[data-depth='far'] { filter: brightness(.55); }
 .float-card img { width: 100%; height: 100%; object-fit: cover; }
 
 /* Footer */
 .footer { padding: 90px 0 30px; overflow: hidden; }
 .footer-top { display: grid; grid-template-columns: 1.6fr; grid-auto-flow: column; grid-auto-columns: .6fr; gap: 30px; }
-.footer-logo.logo { height: 42px; max-width: 220px; object-position: left; }
-.footer-top p { max-width: 320px; margin-top: 16px; font-size: 14px; color: var(--soft); }
-.footer-col h2 { margin-bottom: 12px; font-size: 16px; font-weight: 500; }
-.footer-col a { display: block; padding-block: 4px; font-size: 13.5px; color: var(--soft); transition: color .25s, transform .3s var(--ease); }
+.footer-logo.logo { height: 50px; max-width: 240px; object-position: left; }
+.footer-top p { max-width: 400px; margin-top: 18px; font-size: 18px; color: var(--soft); }
+.footer-col h2 { margin-bottom: 14px; font-size: 21px; font-weight: 500; }
+.footer-col a { display: block; padding-block: 5px; font-size: 17px; color: var(--soft); transition: color .25s, transform .3s var(--ease); }
 .footer-col a:hover { color: var(--accent); transform: translateX(4px); }
 .footer-big { margin-top: 70px; overflow: hidden; }
-.footer-big .logo { display: block; width: 62%; height: auto; margin-inline: auto; }
-.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 20px; margin-top: 38px; font-size: 13.5px; color: var(--soft); }
+/* The wordmark cut out of a green gradient that darkens towards both sides. */
+.footer-mark { width: 100%; aspect-ratio: 1800 / 582; background: linear-gradient(90deg, #0f2a1d, #2f8a5c 35%, #3aa56f 60%, #2f8a5c 80%, #0f2a1d); -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; }
+.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 20px; margin-top: 38px; font-size: 16px; color: var(--soft); }
 .footer-bottom a:hover { color: var(--accent); }
 
 @media (max-width: 960px) {
@@ -70,7 +76,14 @@
   .footer-top > :first-child { grid-column: 1 / -1; }
 }
 @media (max-width: 700px) {
-  .footer-big .logo { width: 82%; }
+  .cta { height: 230vh; height: 230svh; }
+  .float-card { left: var(--sx); top: var(--sy); width: var(--sw); }
+  .footer { padding-top: 60px; }
+  .footer-top p, .footer-col a { font-size: 16.5px; }
+  .footer-col a { padding-block: 7px; }
+  .footer-col h2 { font-size: 19px; }
+  .footer-bottom { font-size: 15px; }
+  .footer-big { margin-top: 44px; }
   .nav-menu-grid { grid-template-columns: 1fr; }
   .nav-card { display: none; }
   .nav-links { min-height: 0; }
@@ -78,7 +91,7 @@
 }
 @media (max-width: 480px) {
   .footer-top { grid-template-columns: 1fr 1fr; }
-  .nav-bar { padding-left: 16px; }
-  .nav-cta { padding-inline: 10px; }
+  .nav-toggle, .nav-cta { width: 98px; }
+  .nav-cta { font-size: 10.5px; letter-spacing: .03em; }
   .nav-cta svg { display: none; }
 }

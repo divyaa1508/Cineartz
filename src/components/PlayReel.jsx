@@ -13,13 +13,16 @@ export default function PlayReel() {
   useGSAP(() => {
     const vw = () => window.innerWidth
     const vh = () => window.innerHeight
+    // The area is pinned in the middle of the screen: the animation runs exactly while it is pinned.
+    const pin = root.current.querySelector('.reel-sticky')
+    const pinTop = () => parseFloat(getComputedStyle(pin).top) || 0
     gsap.timeline({
       defaults: { ease: 'none' },
-      scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true },
+      scrollTrigger: { trigger: root.current, start: () => `top ${pinTop()}px`, end: () => `bottom ${pinTop() + pin.offsetHeight}px`, scrub: true, invalidateOnRefresh: true },
     })
       .fromTo('.reel-media',
         { width: () => gsap.utils.clamp(130, 220, vw() * 0.15), height: () => gsap.utils.clamp(90, 130, vw() * 0.09), borderRadius: 6 },
-        { width: () => Math.min(vw() * 0.88, 1180), height: () => Math.min(vh() * 0.7, vw() * 0.88 * 0.6, 640), borderRadius: 18, duration: 0.7 }, 0)
+        { width: () => Math.min(vw() * 0.88, 1180), height: () => Math.min(vh() * 0.7, vw() * 0.88 * (vw() > 960 ? 0.6 : 0.75), 640), borderRadius: 18, duration: 0.7 }, 0)
       .to('.reel-word', { opacity: 0, duration: 0.4 }, 0)
       .to('.reel-ring', { rotate: 140, duration: 1 }, 0)
   }, { scope: root })

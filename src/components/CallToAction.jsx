@@ -12,7 +12,7 @@ export default function CallToAction() {
         <FloatingCards />
         {/* Two stacked layers: only the headline blends with the pictures, the button does not. */}
         <div className="cta-layer cta-text"><h2 className="display sm">{text}</h2><span className="btn" aria-hidden="true">.</span></div>
-        <div className="cta-layer cta-action"><div className="display sm" aria-hidden="true">{text}</div><Button to="/contact">Book a call</Button></div>
+        <div className="cta-layer cta-action"><div className="display sm" aria-hidden="true">{text}</div><Button to="/contact">Contact us</Button></div>
       </div>
     </section>
   )

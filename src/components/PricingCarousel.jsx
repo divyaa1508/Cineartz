@@ -78,7 +78,10 @@ export default function PricingCarousel({ titleAs = 'h2' }) {
       const tallest = Math.max(...cards.map((c) => c.offsetHeight))
       const largest = window.innerWidth >= 2200 ? 1.7 : 1
       const fit = pinned ? Math.min(largest, Math.max(0.85, (window.innerHeight - 104) / tallest)) : 1
-      gsap.set(el, { scale: fit })
+      // Scaling does not change the space a block takes, so the margin follows it: no empty band above or below.
+      gsap.set(el, { scale: fit, marginBlock: ((fit - 1) * tallest) / 2 })
+      const top = Math.max(84, (window.innerHeight - fit * tallest) / 2 + 30)
+      el.parentElement.style.setProperty('--pin-top', `${top}px`)
       render()
     }
     const observer = new ResizeObserver(layout)
@@ -86,6 +89,7 @@ export default function PricingCarousel({ titleAs = 'h2' }) {
     window.addEventListener('resize', layout)
     layout()
 
+    const pinTop = () => parseFloat(getComputedStyle(el.parentElement).top) || 0
     const turnTo = (next, duration = 1.1) => {
       rest = next
       gsap.to(state, { turn: next, duration: reducedMotion ? 0 : duration, ease: 'power3.inOut', overwrite: 'auto', onUpdate: render })
@@ -102,7 +106,7 @@ export default function PricingCarousel({ titleAs = 'h2' }) {
       const media = gsap.matchMedia()
       media.add('(min-width: 1200px) and (min-height: 640px)', () => {
         ScrollTrigger.create({
-          trigger: track.current, start: 'top top', end: 'bottom bottom',
+          trigger: track.current, start: () => `top ${pinTop()}px`, end: () => `bottom ${pinTop() + el.parentElement.offsetHeight}px`,
           onUpdate: (self) => { scrollTurn = smooth((self.progress - 0.3) / 0.4); render() },
         })
         return () => { scrollTurn = 0 }

@@ -67,7 +67,7 @@
 .footer-col a:hover { color: var(--accent); transform: translateX(4px); }
 .footer-big { margin-top: 70px; overflow: hidden; }
 /* The wordmark cut out of a green gradient that darkens towards both sides. */
-.footer-mark { width: 100%; aspect-ratio: 1800 / 582; background: linear-gradient(90deg, #0f2a1d, #2f8a5c 35%, #3aa56f 60%, #2f8a5c 80%, #0f2a1d); -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; }
+.footer-mark { width: 82%; margin-inline: auto; aspect-ratio: 1800 / 582; background: linear-gradient(90deg, #0f2a1d, #2f8a5c 35%, #3aa56f 60%, #2f8a5c 80%, #0f2a1d); -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; }
 .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 20px; margin-top: 38px; font-size: 16px; color: var(--soft); }
 .footer-bottom a:hover { color: var(--accent); }
 
@@ -84,6 +84,7 @@
   .footer-col h2 { font-size: 19px; }
   .footer-bottom { font-size: 15px; }
   .footer-big { margin-top: 44px; }
+  .footer-mark { width: 92%; }
   .nav-menu-grid { grid-template-columns: 1fr; }
   .nav-card { display: none; }
   .nav-links { min-height: 0; }

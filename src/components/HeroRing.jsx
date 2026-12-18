@@ -3,7 +3,7 @@ import {
   DoubleSide, Group, LinearFilter, Mesh, PerspectiveCamera, PlaneGeometry, Raycaster,
   Scene, ShaderMaterial, TextureLoader, Vector2, WebGLRenderer,
 } from 'three'
-import { gsap, reducedMotion } from '../animations/gsapAnimations'
+import { gsap, reducedMotion, ScrollTrigger } from '../animations/gsapAnimations'
 import { heroCards, img } from '../data/site'
 
 const RADIUS = 10
@@ -33,6 +33,7 @@ const fragmentShader = /* glsl */ `
   uniform float uOpacity;
   uniform float uHover;
   uniform float uCrop;
+  uniform float uReady;
   varying vec2 vUv;
   void main() {
     vec2 q = abs(vUv - 0.5) * uSize - uSize * 0.5 + 0.14;
@@ -40,7 +41,7 @@ const fragmentShader = /* glsl */ `
     float aa = fwidth(d);
     float alpha = 1.0 - smoothstep(-aa, aa, d);
     vec3 color = texture2D(uMap, (vUv - 0.5) * vec2(uCrop, 1.0) * (1.0 - 0.05 * uHover) + 0.5).rgb;
-    gl_FragColor = vec4(color, alpha * uOpacity);
+    gl_FragColor = vec4(mix(vec3(0.1), color, uReady), alpha * uOpacity); // a dark card until the picture is there
   }
 `
 
@@ -71,27 +72,35 @@ export default function HeroRing({ progress, head }) {
 
     const geometry = new PlaneGeometry(WIDTH, HEIGHT).translate(0, 0, -RADIUS)
     const loader = new TextureLoader()
+    let disposed = false
     const cards = heroCards.map((name, i) => {
       const material = new ShaderMaterial({
         vertexShader, fragmentShader, side: DoubleSide, transparent: true,
         uniforms: {
           uMap: { value: null }, uSize: { value: new Vector2(WIDTH, HEIGHT) },
-          uOpacity: { value: 0 }, uHover: { value: 0 }, uCrop: { value: 1 },
+          uOpacity: { value: 0 }, uHover: { value: 0 }, uCrop: { value: 1 }, uReady: { value: 0 },
         },
       })
       const mesh = new Mesh(geometry, material)
-      mesh.visible = false
       const holder = new Group()
       holder.rotation.y = i * SLOT // the next card waits on the left
       holder.add(mesh)
       ring.add(holder)
-      loader.load(img(name), (texture) => {
+      gsap.to(material.uniforms.uOpacity, { value: 1, duration: 1.2, delay: 0.3 })
+      // The small file comes first so no card stays empty on a slow connection; the sharp one then replaces it.
+      const load = (small, tries = 4) => loader.load(img(name, small), (texture) => {
+        if (disposed) { texture.dispose(); return }
         texture.minFilter = LinearFilter
         texture.generateMipmaps = false
+        material.uniforms.uMap.value?.dispose()
         material.uniforms.uMap.value = texture
-        mesh.visible = true
-        gsap.to(material.uniforms.uOpacity, { value: 1, duration: 1.2, delay: 0.3 })
+        gsap.to(material.uniforms.uReady, { value: 1, duration: 0.6 })
+        if (small) load(false)
+      }, undefined, () => {
+        if (!disposed && tries > 1) setTimeout(() => load(small, tries - 1), 1500)
+        else if (!disposed && small) load(false)
       })
+      load(true)
       return mesh
     })
 
@@ -127,6 +136,13 @@ export default function HeroRing({ progress, head }) {
       const top = Math.min(headBottom + gap, height * 0.76)
       startShift = Math.max((top + cardHalf) / height - CENTRE, 0)
       if (phone) startShift = (headBottom + 32 + Math.max(space, cardHalf * 2) / 2) / height - CENTRE
+      // Tell the page how much empty space stays below the cards, so the next section can close it.
+      const rest = Math.max(0, Math.round(height * (1 - CENTRE - (phone ? startShift : 0)) - cardHalf))
+      const page = el.closest('.home')
+      if (page && page.style.getPropertyValue('--hero-rest') !== `${rest}px`) {
+        page.style.setProperty('--hero-rest', `${rest}px`)
+        ScrollTrigger.refresh()
+      }
     }
     const observer = new ResizeObserver(resize)
     observer.observe(el)
@@ -204,6 +220,7 @@ export default function HeroRing({ progress, head }) {
     gsap.ticker.add(render)
 
     return () => {
+      disposed = true
       gsap.ticker.remove(render)
       gsap.killTweensOf([move, intro])
       observer.disconnect()
@@ -214,7 +231,7 @@ export default function HeroRing({ progress, head }) {
       window.removeEventListener('pointerup', onUp)
       window.removeEventListener('pointercancel', onUp)
       cards.forEach(({ material }) => {
-        gsap.killTweensOf([material.uniforms.uOpacity, material.uniforms.uHover])
+        gsap.killTweensOf([material.uniforms.uOpacity, material.uniforms.uHover, material.uniforms.uReady])
         material.uniforms.uMap.value?.dispose()
         material.dispose()
       })

@@ -14,7 +14,7 @@ import { posts, projects } from '../data/site'
 
 export default function Home() {
   return (
-    <>
+    <div className="home">
       <Seo />
       <HomeHero />
       <WhoWeAre />
@@ -42,6 +42,6 @@ export default function Home() {
         </div>
       </section>
       <Faq />
-    </>
+    </div>
   )
 }

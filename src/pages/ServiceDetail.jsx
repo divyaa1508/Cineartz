@@ -5,7 +5,7 @@ import Seo from '../components/Seo'
 import { services } from '../data/site'
 import NotFound from './NotFound'
 
-const facts = [['One goal', 'For every film'], ['Your approval', 'At every stage'], ['Every format', 'Ready for each platform']]
+const facts = [['One goal', 'For every month'], ['Your approval', 'Before anything goes live'], ['Clear reports', 'Every month']]
 
 export default function ServiceDetail() {
   const { slug } = useParams()
@@ -25,8 +25,8 @@ export default function ServiceDetail() {
       <section className="section">
         <div className="container prose">
           <Reveal className="prose-row"><h2>Overview</h2>{s.overview.map((p) => <p key={p}>{p}</p>)}</Reveal>
-          <Reveal className="prose-row"><h2>What is included</h2><ul className="checks">{[...s.points, 'Your approval at every stage', 'Platform-ready exports'].map((p) => <li key={p}><CircleCheck size={15} />{p}</li>)}</ul></Reveal>
-          <Reveal className="prose-row"><h2>Our process</h2><p>Discovery call, script, storyboard, production, edit, review and delivery. You approve each step before we move to the next.</p></Reveal>
+          <Reveal className="prose-row"><h2>What is included</h2><ul className="checks">{[...s.points, 'Your approval at every stage', 'Two revision rounds per creative'].map((p) => <li key={p}><CircleCheck size={15} />{p}</li>)}</ul></Reveal>
+          <Reveal className="prose-row"><h2>Our process</h2><p>A short call about your business, a monthly plan, design and shoots, your review, publishing and a monthly report. You approve each step before we move to the next.</p></Reveal>
           <div className="stats-row">{facts.map(([v, l], i) => <Reveal className="stat-box" key={l} delay={i * 0.08}><b>{v}</b><span>{l}</span></Reveal>)}</div>
           <div className="next-link"><Button to={`/service/${next.slug}`} className="ghost">Next: {next.title}</Button></div>
         </div>

@@ -7,7 +7,7 @@ export const brand = {
   name: 'CINEARTZ',
   logo: `${base}logo/cineartz-wordmark.webp`,
   logoSmall: `${base}logo/cineartz-wordmark-small.webp`,
-  intro: 'CINEARTZ is a marketing agency. We help brands get noticed and grow with videos, reels, social media and paid ads.',
+  intro: 'CINEARTZ is a social media and digital marketing agency in Bharuch. We help businesses grow with social media, reels, shoots, Google and paid ads.',
 }
 
 export const showreel = `${base}videos/showreel.mp4`
@@ -46,109 +46,109 @@ export const heroCards = [
 ]
 
 export const whoWeAre =
-  'Every film we make starts with one marketing goal. More clicks on an ad, more sign-ups on a page, or a product people finally understand. Then we design each frame to reach it.'
+  'Every post, reel and ad we make starts with one goal for your business. More enquiries on WhatsApp, more calls from Google, or more people who know your name. Then we plan each month to reach it.'
 
 // The four service pictures come from the reference website: get permission or replace them before the site goes public.
 export const services = [
   {
-    slug: 'paid-social-media-ads',
-    title: 'Paid social media ads',
-    desc: 'Short, thumb-stopping ads for Instagram, Facebook and YouTube, shaped around the hook, the offer and the way each platform is watched.',
-    points: ['Hook-first creative structure', 'Several variations to test', 'Native vertical formats'],
+    slug: 'social-media-management',
+    title: 'Social media management',
+    desc: 'Instagram, Facebook, WhatsApp Business and Google Business Profile, planned and run for you every month, so your business stays visible and easy to contact.',
+    points: ['Monthly content calendar', 'Captions, hashtags and publishing', 'WhatsApp and Google Business setup'],
     overview: [
-      'A paid ad has about three seconds to earn the next three. We write those seconds first, then build the rest of the film around a single offer.',
-      'You receive a set of openings, bodies and endings that can be recombined, so testing a new idea does not mean filming a new ad.',
+      'We handle your Instagram and Facebook from the first plan to the monthly report: content calendar, captions, hashtags, scheduling, publishing and comment monitoring. Nothing goes live without your approval.',
+      'Your WhatsApp Business gets a complete profile, catalogue, quick replies and labels, and your Google Business Profile stays up to date with photos, offers and review replies, so local customers can find you and reach you.',
     ],
     image: 'services/social',
   },
   {
-    slug: 'landing-page-videos',
-    title: 'Landing page videos',
-    desc: 'Clear, persuasive films that sit at the top of your page, explain the offer quickly and give visitors a reason to act.',
-    points: ['Script matched to the page', 'Short cuts for retargeting', 'Product-focused messaging'],
+    slug: 'graphic-design-branding',
+    title: 'Graphic design and branding',
+    desc: 'Posts, carousels, stories, festival creatives and ad designs, plus logos, brand kits, brochures, menus and print designs that all look like one brand.',
+    points: ['Social posts and carousels', 'Festival and offer creatives', 'Logo and brand identity kits'],
     overview: [
-      'A landing page film should answer what it is, who it is for and why now, before the visitor scrolls. We script it alongside your page copy so the two never repeat each other.',
-      'Every film is captioned and designed to make sense with the sound off.',
+      'Every design starts from your brand, so colours, fonts and tone stay the same across your feed, your WhatsApp status and your printed material. Each design includes two rounds of revisions.',
+      'Besides social media creatives we design logos, brand identity kits, visiting cards, brochures, menus, standees, flex banners, flyers and presentations, delivered print-ready.',
     ],
-    image: 'services/landing',
+    image: 'services/brand',
   },
   {
-    slug: 'product-explainer-videos',
-    title: 'Product explainer videos',
-    desc: 'Simple, good-looking explainers that turn a complicated product into a story people follow the first time.',
-    points: ['Plain-language scripting', '3D and motion design', 'Feature-by-feature cutdowns'],
+    slug: 'video-photo-production',
+    title: 'Reels, video and photo shoots',
+    desc: 'Reels, promotional videos, testimonials and YouTube videos, with product, food, business and drone shoots in Bharuch, Ankleshwar and nearby.',
+    points: ['Reel shooting and editing', 'Product and business photography', 'Drone and event coverage'],
     overview: [
-      'We start by explaining your product back to you in one sentence. When that sentence is right, the storyboard almost draws itself.',
-      'Live action, 3D or motion graphics: we choose whichever shows the idea with the least effort from the viewer.',
+      'We shoot at your location in planned batch sessions, so one visit gives you content for weeks: reels, promotional videos, customer testimonials and product showcases, edited and delivered ready for each platform.',
+      'Photography covers products, food, interiors, gyms, offices and events. Drone shoots are planned under India’s Drone Rules and need the property owner’s consent. YouTube videos and Shorts are available as add-ons.',
     ],
     image: 'services/explainer',
   },
   {
-    slug: 'brand-and-authority-content',
-    title: 'Brand and authority content',
-    desc: 'Founder stories, brand films and interviews that make a company feel credible, human and worth remembering.',
-    points: ['Founder-led storytelling', 'Interview and podcast filming', 'A reusable content library'],
+    slug: 'meta-google-ads',
+    title: 'Meta Ads and Google Ads',
+    desc: 'Facebook, Instagram and Google ad campaigns that bring calls, WhatsApp chats and leads, with influencer collaborations and Telegram promotion when they fit.',
+    points: ['Campaign setup and targeting', 'Optimisation and monthly report', 'Influencer and Telegram promotion'],
     overview: [
-      'People buy from companies they trust. We find the stories that earn that trust and film them without the corporate gloss.',
-      'One well-planned filming day can supply months of posts, clips and page content.',
+      'We set up and manage your campaigns: audience research, ad creatives, tracking, budget pacing and regular optimisation, with a clear monthly report. You decide the ad budget and pay it directly to Meta or Google.',
+      'Alongside a monthly package the management fee is ₹500 per ad. We also find and manage local influencers and run Telegram community promotions, with every creator or page fee confirmed with you in writing first.',
     ],
-    image: 'services/brand',
+    image: 'services/landing',
   },
 ]
 
 // Concept pieces, labelled as concepts on the site. Replace with real client work when available.
 export const projects = [
   {
-    slug: 'ad-creatives', title: 'Ad creatives', category: 'Paid social', image: 'home/proj-ad', cover: 'pages/ad-wide', gallery: ['hero/vr-pink', 'services/social'],
-    desc: 'A modular ad system: six openings, three stories and two endings, made to be mixed and tested.',
-    brief: 'Show how a technology brand could keep its paid social fresh without organising a new production every month.',
-    approach: 'We designed one visual world and split the script into interchangeable parts. Each opening tries a different angle: a problem, a bold claim or an unexpected image.',
-    stats: [[6, '', 'Opening hooks'], [36, '', 'Possible edits'], [3, '', 'Aspect ratios']],
+    slug: 'ad-creatives', title: 'Ad creatives', category: 'Meta Ads', image: 'home/proj-ad', cover: 'pages/ad-wide', gallery: ['hero/vr-pink', 'services/social'],
+    desc: 'One offer, one visual idea and three ad sizes, made to test which message brings the most enquiries.',
+    brief: 'Give a local business fresh Facebook and Instagram ads every month without planning a new shoot each time.',
+    approach: 'We designed one ad concept, delivered it in 1:1, 4:5 and 9:16, and wrote three openings to test: the offer, the problem and the result.',
+    stats: [[3, '', 'Ad sizes'], [3, '', 'Openings to test'], [1, '', 'Ad concept']],
   },
   {
-    slug: 'funnel-videos', title: 'Funnel videos', category: 'Funnels', image: 'home/proj-funnel', cover: 'home/blog-2', gallery: ['home/cta-1', 'home/blog-3'],
-    desc: 'One friendly character guides the viewer from the first impression to the final decision.',
-    brief: 'Connect awareness, consideration and purchase with a single character, so each film feels like the next chapter.',
-    approach: 'The robot introduces the problem, demonstrates the product and answers objections. Colour shifts at every stage, so returning viewers sense progress.',
-    stats: [[3, '', 'Funnel stages'], [9, '', 'Films planned'], [1, '', 'Lead character']],
+    slug: 'whatsapp-enquiries', title: 'WhatsApp enquiries', category: 'WhatsApp Business', image: 'home/proj-funnel', cover: 'home/blog-2', gallery: ['home/cta-1', 'home/blog-3'],
+    desc: 'Posts, reels and a Google listing that all lead to one place: a ready WhatsApp Business chat.',
+    brief: 'Turn followers into conversations, so interested people can ask a question in one tap.',
+    approach: 'We set up the WhatsApp Business profile, catalogue, greeting message, quick replies and labels, then added click-to-WhatsApp links on Instagram, Facebook and Google.',
+    stats: [[3, '', 'Platforms linked'], [1, '', 'Product catalogue'], [4, '', 'Enquiry labels']],
   },
   {
-    slug: 'sales-video', title: 'Sales video', category: 'Sales', image: 'home/proj-sales', cover: 'services/explainer', gallery: ['services/landing', 'home/proj-sales'],
-    desc: 'A longer film that presents the offer calmly and answers doubts before they are raised.',
-    brief: 'Hold attention for two full minutes on a page where most visitors expect to skim.',
-    approach: 'We organised the script as questions and answers, with a clear visual change every ten seconds and a minimal studio set that keeps the eye on the product.',
-    stats: [[120, 's', 'Running time'], [7, '', 'Questions answered'], [4, '', 'Short cutdowns']],
+    slug: 'promotional-video', title: 'Promotional video', category: 'Video', image: 'home/proj-sales', cover: 'services/explainer', gallery: ['services/landing', 'home/proj-sales'],
+    desc: 'A 60 to 90 second business film that explains what you offer and why people should choose you.',
+    brief: 'Give a business one strong video for its page, its WhatsApp status and its ads.',
+    approach: 'One location, a short script and up to three hours of shooting, edited into a main film plus short reels for social media.',
+    stats: [[90, 's', 'Running time'], [1, '', 'Location'], [3, 'h', 'Shoot time']],
   },
   {
-    slug: 'course-funnel', title: 'Course funnel', category: 'Education', image: 'home/proj-course', cover: 'pages/headset', gallery: ['home/proj-course', 'home/cta-3'],
-    desc: 'Launch films, lesson intros and webinar assets for an online course.',
-    brief: 'Give an independent teacher a launch that looks as considered as the lessons themselves.',
-    approach: 'A shared sound identity and title system runs through every asset, from the teaser to the final lesson, and can be updated without an editor.',
-    stats: [[12, '', 'Lesson intros'], [5, '', 'Launch films'], [1, '', 'Title system']],
+    slug: 'festival-campaign', title: 'Festival campaign', category: 'Campaigns', image: 'home/proj-course', cover: 'pages/headset', gallery: ['home/proj-course', 'home/cta-3'],
+    desc: 'A teaser, an offer reveal, a reel, stories and a reminder, planned around one festival.',
+    brief: 'Make a festival offer visible before, during and after the day itself.',
+    approach: 'We planned the campaign as a short sequence: a teaser, the offer, a shot reel and reminders in stories, all in one festival look.',
+    stats: [[3, '', 'Festival posts'], [1, '', 'Shot reel'], [3, '', 'Stories']],
   },
   {
-    slug: 'startup-brand', title: 'Startup brand', category: 'Branding', image: 'home/proj-startup', cover: 'home/proj-startup', gallery: ['hero/city', 'home/blog-4'],
-    desc: 'A brand story and launch kit for a young company entering a crowded market.',
-    brief: 'Make a new name feel established on its first day, with the budget of a startup.',
-    approach: 'We built one striking hero film and planned every shot so that it also works as a still, a loop and a vertical clip.',
-    stats: [[60, 's', 'Brand film'], [15, '', 'Looping clips'], [20, '', 'Still frames']],
+    slug: 'brand-identity', title: 'Brand identity', category: 'Branding', image: 'home/proj-startup', cover: 'home/proj-startup', gallery: ['hero/city', 'home/blog-4'],
+    desc: 'A logo, colours, fonts and templates that make a new business look established from day one.',
+    brief: 'Give a new business one clear look for its feed, its shop and its printed material.',
+    approach: 'Three logo concepts, one refined into the final mark, then a colour palette, typography, social templates, highlight covers, letterhead and visiting card.',
+    stats: [[3, '', 'Logo concepts'], [6, '', 'Social templates'], [2, '', 'Revision rounds']],
   },
   {
-    slug: 'trust-building', title: 'Trust-building', category: 'Authority', image: 'home/proj-trust', cover: 'hero/robot-man', gallery: ['home/faq', 'home/proj-trust'],
-    desc: 'An interview format designed to make customers the heroes of the story.',
-    brief: 'Turn ordinary customer conversations into films that people choose to watch to the end.',
-    approach: 'Two cameras, one honest question at a time and no script for the guest. The edit opens on the turning point, then goes back to the beginning.',
-    stats: [[2, '', 'Camera angles'], [8, '', 'Core questions'], [5, '', 'Clips per guest']],
+    slug: 'customer-testimonials', title: 'Customer testimonials', category: 'Video', image: 'home/proj-trust', cover: 'hero/robot-man', gallery: ['home/faq', 'home/proj-trust'],
+    desc: 'Short interviews with real customers that help new customers trust you.',
+    brief: 'Show proof from real customers instead of only telling people how good the business is.',
+    approach: 'An interview setup with a lapel microphone, one honest question at a time, and subtitles so every video works with the sound off.',
+    stats: [[2, 'min', 'Per video'], [2, '', 'Videos per visit'], [1, '', 'Lapel microphone']],
   },
 ]
 
 // `textInImage`: the number is already part of the picture, so the page does not write it again.
 // Remove it when you use your own picture.
 export const steps = [
-  { title: 'Goal alignment', text: 'We agree on the audience, the offer and the one result this film must deliver.', image: 'home/step-1', textInImage: true },
-  { title: 'Creative planning', text: 'Script, storyboard and shot list, designed to hold attention from the first frame.', image: 'home/step-2', textInImage: true },
-  { title: 'Video production', text: 'Filming, 3D and motion design with the right light, pace and direction.', image: 'home/step-3', textInImage: true },
-  { title: 'Final delivery', text: 'Edited, graded and exported for every ad platform, page and campaign you use.', image: 'hero/robot-man' },
+  { title: 'Know your business', text: 'We learn about your business, your customers and the one result you want most this month.', image: 'home/step-1', textInImage: true },
+  { title: 'Plan the month', text: 'Your content calendar arrives by the 25th of the month before, with posts, reels and campaigns.', image: 'home/step-2', textInImage: true },
+  { title: 'Create and shoot', text: 'Designs, reels and shoots are made to plan, and nothing is published without your approval.', image: 'home/step-3', textInImage: true },
+  { title: 'Publish and report', text: 'We post, reply, track the numbers and send a monthly report with what to improve next.', image: 'hero/robot-man' },
 ]
 
 export const packageServices = [
@@ -179,37 +179,37 @@ export const packages = [
 export const pricingNotes = [
   'All three packages cover Instagram, Facebook and WhatsApp Business.',
   'Add-on services (Telegram, YouTube, Meta Ads, Google Ads) and all paid ad charges are not included in any package price.',
-  'All prices are monthly prices and GST is additional.',
+  'All prices are monthly prices and GST is additional. Work starts after 100% advance payment.',
 ]
 
 // When you have real client reviews, this slider is the place for them.
 export const promises = [
   {
-    title: 'Strategy first', role: 'Before the camera', image: 'hero/robot-man',
-    text: 'We ask about your customers before we talk about cameras. Every idea has to earn its place by helping the people you want to reach.',
-    steps: ['Understand the audience', 'Agree on one goal', 'Write the idea down'],
+    title: 'Plan before posting', role: 'Every month', image: 'hero/robot-man',
+    text: 'Your content calendar is ready by the 25th of the month before. You see what goes out, when and why, before anything is made.',
+    steps: ['Understand the goal', 'Share the calendar', 'Approve the plan'],
   },
   {
-    title: 'Clear communication', role: 'During production', image: 'home/blog-3',
-    text: 'You always know what is happening and what comes next. Every draft arrives with the reason behind it, so giving feedback is easy.',
-    steps: ['See the storyboard', 'Review each cut', 'Approve the final'],
+    title: 'Your approval first', role: 'Before publishing', image: 'home/blog-3',
+    text: 'Nothing goes live without your approval. Every creative includes two revision rounds, so giving feedback is simple and quick.',
+    steps: ['Review each design', 'Two revision rounds', 'Approve to publish'],
   },
   {
-    title: 'Made to be used', role: 'After delivery', image: 'home/proj-startup',
-    text: 'A finished film should work everywhere you need it. We deliver it ready for feeds, stories, ads and pages, not as one lonely file.',
-    steps: ['Formats per platform', 'Captions on screen', 'Short cuts to test'],
+    title: 'Honest reporting', role: 'After the month', image: 'home/proj-startup',
+    text: 'Each month you get a report with reach, engagement and what to improve next. We never promise fake followers or guaranteed sales.',
+    steps: ['Track the numbers', 'Share the report', 'Improve next month'],
   },
 ]
 
 // Replace these pictures with portraits of your own team when you have them.
 export const team = [
-  { name: 'Creative direction', role: 'Finds the idea and protects it', image: 'hero/astronaut' },
-  { name: 'Production', role: 'Plans the shoot, light and sound', image: 'home/cta-3' },
-  { name: 'Motion and 3D', role: 'Builds what a camera cannot film', image: 'home/cta-1' },
-  { name: 'Edit and social', role: 'Cuts, captions and publishes', image: 'home/blog-3' },
+  { name: 'Strategy and accounts', role: 'Plans your month and stays in touch', image: 'hero/astronaut' },
+  { name: 'Design', role: 'Posts, carousels and branding', image: 'home/cta-3' },
+  { name: 'Video and shoots', role: 'Reels, photos and drone', image: 'home/cta-1' },
+  { name: 'Ads and analytics', role: 'Campaigns, reports and growth', image: 'home/blog-3' },
 ]
 
-export const platforms = ['Instagram', 'Facebook', 'WhatsApp Business', 'YouTube', 'Google Business Profile', 'Connected TV', 'Landing pages', 'Events']
+export const platforms = ['Instagram', 'Facebook', 'WhatsApp Business', 'Google Business Profile', 'YouTube', 'Telegram', 'LinkedIn', 'Meta Ads', 'Google Ads']
 
 // From the Social Premium package.
 export const numbers = [
@@ -219,70 +219,72 @@ export const numbers = [
 ]
 
 export const capabilities = [
-  { title: 'Creative direction', meta: 'Concept, script, storyboard', image: 'hero/vr-hand' },
-  { title: 'Cinematic production', meta: 'Camera, lighting, sound', image: 'pages/headset' },
-  { title: '3D and motion design', meta: 'Modelling, animation, titles', image: 'home/blog-4' },
-  { title: 'Edit and finish', meta: 'Cut, colour, platform exports', image: 'services/landing' },
+  { title: 'Social media management', meta: 'Instagram, Facebook, WhatsApp, Google', image: 'hero/vr-hand' },
+  { title: 'Design and branding', meta: 'Posts, logos, print', image: 'pages/headset' },
+  { title: 'Video, photo and drone', meta: 'Reels, shoots, aerial', image: 'home/blog-4' },
+  { title: 'Ads and promotion', meta: 'Meta, Google, influencers', image: 'services/landing' },
 ]
 
 export const faqs = [
-  { q: 'Who do you usually work with?', a: 'Startups, software companies, online shops, educators and service businesses. If video plays a part in how you win customers, we are a good fit.' },
-  { q: 'Do you help with strategy, or only production?', a: 'Both. Each project starts with the audience, the offer and the platform. Production only begins when we agree on what the film has to achieve.' },
-  { q: 'How long does a typical project take?', a: 'It depends on the number of films and the kind of shoot. We agree on the delivery date with you before production starts.' },
-  { q: 'Will I be involved in the process?', a: 'Yes. You approve the script, the storyboard and each cut. We guide you through every stage so it never becomes a second job.' },
-  { q: 'What do the monthly packages cover?', a: 'All three packages cover Instagram, Facebook and WhatsApp Business. The pricing section lists every service in each package.' },
+  { q: 'Who do you usually work with?', a: 'Local businesses such as shops, restaurants and cafés, gyms, clinics, real estate, industries and service companies in Bharuch, Ankleshwar and nearby. Outstation shoots in Vadodara, Surat or Ahmedabad are possible, with travel charged separately.' },
+  { q: 'Which platforms do you manage?', a: 'Our packages cover Instagram, Facebook and WhatsApp Business, and Growth and Premium also include Google Business Profile. YouTube, LinkedIn and Telegram are available as add-on services.' },
+  { q: 'What do the monthly packages cost?', a: 'Social Starter is ₹7,999, Social Growth ₹14,999 and Social Premium ₹24,999 per month, plus GST. The pricing section lists every service in each package.' },
   { q: 'Are paid ads included in the price?', a: 'No. Paid ads are paid by the client: the ad budget plus a fee of ₹500 per ad. Telegram, YouTube, Meta Ads and Google Ads are add-on services, and GST is additional.' },
+  { q: 'Can I order a single service without a package?', a: 'Yes. Designs, reels, shoots, drone, Google Business Profile, ads and influencer work can be ordered one by one. For example, a standard post design is ₹350 and basic reel editing ₹400, plus GST.' },
+  { q: 'How quickly do you deliver?', a: 'Static posts and stories take 1–2 working days, carousels and ad sets 2–3, and reel edits 2–3 working days after the footage. Bigger videos take 4–10 working days after the shoot.' },
+  { q: 'How does payment work?', a: 'Packages run for one month and need 100% advance payment. Work starts once the payment is received, and every extra service is confirmed in writing first.' },
+  { q: 'Do you guarantee followers or sales?', a: 'No. Results depend on your industry, audience, competition and platform algorithms. We promise consistent work, clear reports and steady improvement, never fake numbers.' },
 ]
 
 export const posts = [
   {
-    slug: 'why-marketing-videos-fail', title: 'Why most marketing videos fail, and how to fix yours', category: 'Strategy', date: '8 Dec 2026', read: '3 min read', image: 'home/blog-2', featured: true,
-    excerpt: 'Beautiful footage cannot rescue a film that does not know what it is for. The fix starts long before anyone picks up a camera.',
+    slug: 'social-media-marketing-local-business', title: 'Social media marketing for local businesses: where to start', category: 'Social media', date: '8 Dec 2026', read: '3 min read', image: 'home/blog-2', featured: true,
+    excerpt: 'You do not need to be everywhere. Three well-run channels bring more enquiries than six forgotten ones.',
     body: [
-      ['Start with one job', 'Ask what the viewer should do after watching. If the answer contains the word "and", you have two films. Split them, and both become easier to write and to measure.'],
-      ['Cut the warm-up', 'Logos, drone shots and slow fades ask for patience that a viewer has not agreed to give. Open on the problem, the result or the most surprising image you have.'],
-      ['Say it the way a customer would', 'Read your script aloud to someone outside the company. Every sentence they ask you to repeat needs rewriting.'],
-      ['End with a next step', 'A film that ends on a slogan ends the conversation. Tell people exactly where to go and what they will find there.'],
+      ['Start where your customers already are', 'For most local businesses that means Instagram, Facebook, WhatsApp and Google. Get these right before adding anything else.'],
+      ['Post with a plan, not on mood', 'A monthly calendar with posts, reels, offers and festival days keeps you consistent, and consistency is what both the algorithms and your customers reward.'],
+      ['Make it easy to contact you', 'Every profile should lead to one clear next step: a WhatsApp chat, a call or directions to your shop.'],
+      ['Check the numbers every month', 'Reach, engagement and enquiries show what works. Do more of that next month and drop what does not.'],
     ],
   },
   {
-    slug: 'video-at-every-stage', title: 'How to use video at every stage of the funnel', category: 'Marketing', date: '1 Dec 2026', read: '3 min read', image: 'home/blog-1',
-    excerpt: 'Someone who has never heard of you needs a different film from someone comparing prices. Here is how to plan for both.',
+    slug: 'google-business-profile-guide', title: 'Google Business Profile: how local customers find you', category: 'Local SEO', date: '1 Dec 2026', read: '3 min read', image: 'home/blog-1',
+    excerpt: 'When someone searches for a business near them, your Google profile is often the first thing they see.',
     body: [
-      ['Awareness: be worth noticing', 'Talk about the problem and not the product. Keep it short, visual and understandable without sound.'],
-      ['Consideration: be worth understanding', 'Now show how it works. Explainers, demonstrations and comparisons belong here, and viewers will accept a longer running time.'],
-      ['Decision: be worth trusting', 'Answer the last objections. Customer interviews, guarantees and a clear look at what happens after purchase work well.'],
-      ['Plan them together', 'Filming all three stages in one production keeps the look consistent and the cost under control.'],
+      ['Complete every detail', 'Category, hours, services, phone number, website and photos. A complete profile looks trustworthy and appears in more searches.'],
+      ['Post updates every week', 'Offers, new products and festival greetings show Google and your customers that the business is active.'],
+      ['Reply to every review', 'Thank happy customers and answer complaints calmly. People read the replies as closely as the reviews.'],
+      ['Keep it accurate', 'Update holiday timings and changes on the same day. A wrong closing time costs a customer and often a review.'],
     ],
   },
   {
-    slug: 'landing-page-videos', title: 'Landing page videos: when they help and when they get in the way', category: 'Conversion', date: '24 Nov 2026', read: '2 min read', image: 'home/blog-3',
-    excerpt: 'A film can make a page clearer. It can also slow it down and hide the one thing the visitor came for.',
+    slug: 'whatsapp-business-setup', title: 'WhatsApp Business setup: a checklist for more enquiries', category: 'WhatsApp', date: '24 Nov 2026', read: '2 min read', image: 'home/blog-3',
+    excerpt: 'Most enquiries for local businesses end up on WhatsApp. A proper setup makes every chat easier to answer.',
     body: [
-      ['Use one when the product needs showing', 'Software, physical mechanisms and unfamiliar services all benefit from a demonstration that text cannot match.'],
-      ['Skip it when the offer is already obvious', 'If a headline and a photo say everything, a film only adds a decision the visitor did not need to make.'],
-      ['Protect the loading time', 'Show a light poster image first and load the film when the visitor asks for it.'],
-      ['Test it properly', 'Compare the page with and without the film. Watch completed actions, not just plays.'],
+      ['Fill in the business profile', 'Description, address, hours and website, so people know who they are talking to.'],
+      ['Add a catalogue', 'Show products or services with prices, so customers can choose before they ask.'],
+      ['Set greeting, away and quick replies', 'Answer common questions in seconds and let people know when you will reply.'],
+      ['Use labels', 'Mark chats as new enquiry, follow-up or order, so no customer is forgotten.'],
     ],
   },
   {
-    slug: 'strategy-before-production', title: 'Strategy before production: the hour that saves a week', category: 'Process', date: '12 Nov 2026', read: '2 min read', image: 'home/blog-4',
-    excerpt: 'The cheapest place to change your mind is on paper. One focused conversation prevents most expensive surprises.',
+    slug: 'meta-ads-vs-google-ads', title: 'Meta Ads or Google Ads: which one does your business need?', category: 'Advertising', date: '12 Nov 2026', read: '3 min read', image: 'home/blog-4',
+    excerpt: 'One reaches people while they scroll, the other while they search. The right choice depends on what you sell.',
     body: [
-      ['Write the brief in five lines', 'Audience, problem, promise, proof and action. If one line is hard to write, that is the part to discuss.'],
-      ['Decide where it will be seen', 'A vertical ad and a conference screen need different framing, pace and type sizes. Choose before storyboarding.'],
-      ['Agree on who approves', 'Name one person with the final word. Feedback by committee is the most common reason that projects run late.'],
+      ['Meta Ads create demand', 'Facebook and Instagram ads show your offer to people who were not looking for it yet. They suit new products, offers and visual businesses.'],
+      ['Google Ads capture demand', 'Search ads appear when someone is already looking for what you offer, such as a clinic, a repair service or a supplier near them.'],
+      ['Start small and measure', 'A modest daily budget per campaign is enough to learn what works. Increase it only when the enquiries come in.'],
+      ['Count enquiries, not likes', 'Track calls, WhatsApp chats and form leads. Those are the numbers that pay for the ads.'],
     ],
   },
   {
-    slug: 'first-three-seconds', title: 'The first three seconds: five openings worth testing', category: 'Advertising', date: '30 Oct 2026', read: '2 min read', image: 'pages/retro-tv',
-    excerpt: 'You do not need a new ad to get a new result. Often you only need a new beginning.',
+    slug: 'festival-marketing-plan', title: 'Festival marketing: plan your posts, reels and offers early', category: 'Campaigns', date: '30 Oct 2026', read: '2 min read', image: 'pages/retro-tv',
+    excerpt: 'Festivals are when customers are ready to buy. Businesses that plan two weeks ahead get noticed first.',
     body: [
-      ['The result first', 'Show the finished outcome, then explain how to reach it.'],
-      ['The wrong way', 'Show the frustrating method everyone recognises. Viewers stay to see the alternative.'],
-      ['The direct question', 'Ask something that only your ideal customer would answer with yes.'],
-      ['The unexpected image', 'Use a picture that does not belong in the feed, and connect it to your message quickly.'],
-      ['The plain claim', 'Say the benefit in under seven words, with nothing else on the screen.'],
+      ['Choose the festivals that matter to your customers', 'Diwali, Navratri, Uttarayan and others: pick the days that fit your business instead of posting for every one.'],
+      ['Build a short sequence', 'A teaser, the offer reveal, a reel, stories and a reminder work better than a single greeting post.'],
+      ['Make the offer clear', 'Show the price, the validity and how to order, ideally with a WhatsApp link.'],
+      ['Reuse what works', 'Note which posts brought enquiries and plan next year’s festival around them.'],
     ],
   },
 ]

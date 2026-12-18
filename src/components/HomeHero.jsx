@@ -29,9 +29,9 @@ export default function HomeHero() {
       <div className="home-hero-sticky">
         <Suspense fallback={null}><HeroRing progress={progress} head={head} /></Suspense>
         <div className="home-hero-head container" ref={head}>
-          <Tag>Video marketing agency</Tag>
-          <Heading as="h1" size="" text={'Video that\ndrives growth'} delay={0.3} />
-          <Reveal delay={0.7}><p className="lead">We create strategic films for ads, landing pages and product launches, designed to turn attention into action.</p></Reveal>
+          <Tag>Digital marketing agency in Bharuch</Tag>
+          <Heading as="h1" size="" text={'Marketing that\ndrives growth'} delay={0.3} />
+          <Reveal delay={0.7}><p className="lead">We manage your social media, WhatsApp Business, Google profile, shoots and ads, so your business gets noticed and gets more enquiries.</p></Reveal>
         </div>
       </div>
     </section>

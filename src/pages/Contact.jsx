@@ -92,11 +92,11 @@ export default function Contact() {
 
   return (
     <section className="hero contact">
-      <Seo title="Contact" description="Tell CINEARTZ what you are making and who it is for. A few lines are enough to start." />
+      <Seo title="Contact" description="Contact CINEARTZ, social media and digital marketing agency in Bharuch. Call +91 70411 28201 or send a message." />
       <div className="container">
         <Tag>Contact</Tag>
         <Heading as="h1" size="" text="Get in touch" delay={0.2} />
-        <Reveal delay={0.5}><p className="lead">Tell us what you are making and who it is for. A few lines are enough to start.</p></Reveal>
+        <Reveal delay={0.5}><p className="lead">Tell us about your business and what you want to grow. A few lines are enough to start.</p></Reveal>
         {callLink && <Reveal delay={0.6}><Button href={callLink} className="call-btn">Book a call</Button></Reveal>}
         <Reveal y={60} delay={0.2}>
           <form className="form-card" onSubmit={onSubmit} onInput={onInput} noValidate>

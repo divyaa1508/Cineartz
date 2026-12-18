@@ -6,7 +6,7 @@ React + Vite site with GSAP ScrollTrigger, Lenis smooth scrolling and a Three.js
 
 ```
 npm install          # first time only
-npm run dev          # development, opens the browser
+npm run dev          # development, then open http://localhost:5173
 npm run lint         # code check
 npm run build        # production files in dist/ (Vercel, Netlify, normal hosting)
 npm run preview      # opens the production build locally

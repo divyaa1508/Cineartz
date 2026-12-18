@@ -6,8 +6,8 @@ import Img from './Img'
 // Large pictures are near: they pass behind the headline and move faster. Small ones are far away: darker and slower.
 const pictures = [
   { name: 'home/cta-1', at: [6, 5, 13], small: [4, 4, 30], ratio: 0.8 },
-  { name: 'hero/astronaut', at: [80, 3, 10], small: [66, 3, 28], ratio: 1.3 },
-  { name: 'home/cta-5', at: [81, 16, 14], small: [62, 12, 32], ratio: 0.85 },
+  { name: 'hero/astronaut', at: [80, 10, 10], small: [66, 6, 28], ratio: 1.3 },
+  { name: 'home/cta-5', at: [81, 19, 14], small: [62, 12, 32], ratio: 0.85 },
   { name: 'hero/city', at: [9, 21, 9], small: [5, 17, 24], ratio: 1.1 },
   { name: 'hero/forest', at: [16, 27, 33], small: [5, 30, 70], ratio: 1.45, near: true },
   { name: 'home/blog-4', at: [72, 31, 8], small: [72, 28, 22], ratio: 1 },

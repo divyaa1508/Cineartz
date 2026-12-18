@@ -8,12 +8,12 @@ export default function Blog() {
   const featured = posts.find((p) => p.featured)
   return (
     <>
-      <Seo title="Blog" description="Short, practical notes on planning, making and using video that earns its place." />
+      <Seo title="Blog" description="Practical tips on social media, Google Business Profile, WhatsApp Business and ads for local businesses." />
       <section className="hero">
         <div className="container">
           <Tag>Blog</Tag>
-          <Heading as="h1" size="" text={'Latest insights\non video'} delay={0.2} />
-          <Reveal delay={0.5}><p className="lead">Short, practical notes on planning, making and using video that earns its place.</p></Reveal>
+          <Heading as="h1" size="" text={'Latest insights\non marketing'} delay={0.2} />
+          <Reveal delay={0.5}><p className="lead">Practical tips on social media, Google Business Profile, WhatsApp Business and ads for local businesses.</p></Reveal>
         </div>
       </section>
       <section className="section">

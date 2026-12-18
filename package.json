@@ -4,9 +4,9 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --open",
+    "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview --open",
+    "preview": "vite preview",
     "lint": "eslint .",
     "build:wamp": "vite build --base=/cineartz/ --outDir=dist-wamp"
   },

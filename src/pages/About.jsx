@@ -14,7 +14,7 @@ function Capabilities() {
     <section className="section">
       <div className="container">
         <div className="panel awards-box">
-          <div className="center"><Tag>Capabilities</Tag><Heading text={'Everything from\nidea to export'} /></div>
+          <div className="center"><Tag>Capabilities</Tag><Heading text={'Everything from\nplan to post'} /></div>
           <div className="awards-list" onPointerMove={onMove} onPointerLeave={() => setActive(-1)}>
             {capabilities.map((c, i) => (
               <div className="award-row" key={c.title} data-hover onPointerEnter={() => setActive(i)}><h3>{c.title}</h3><span>{c.meta}</span></div>
@@ -34,18 +34,18 @@ function Capabilities() {
 export default function About() {
   return (
     <>
-      <Seo title="About" description="CINEARTZ is a marketing agency with a love of cinema. We plan, film and publish videos, reels and ads that help your business grow." />
+      <Seo title="About" description="CINEARTZ is a social media and digital marketing agency in Bharuch, Gujarat, managing social media, design, shoots, Google Business Profile and ads for local businesses." />
       <section className="hero">
         <div className="container">
           <Tag>About us</Tag>
           <Heading as="h1" size="" text={'We scale your\nbusiness'} delay={0.2} />
-          <Reveal delay={0.5}><p className="lead">CINEARTZ is a marketing agency with a love of cinema. We plan, film and publish videos, reels and ads that help your business grow.</p></Reveal>
+          <Reveal delay={0.5}><p className="lead">CINEARTZ is a social media and digital marketing agency in Bharuch, Gujarat. We plan, create and manage the content and ads that help local businesses grow.</p></Reveal>
           <div className="hero-row"><Picture name="pages/about-1" /><Picture name="pages/about-2" /><Picture name="pages/about-3" /></div>
         </div>
       </section>
 
       <section className="section platforms">
-        <p className="logos-title">Made for every screen</p>
+        <p className="logos-title">Platforms we work on</p>
         <div className="marquee">
           <div className="marquee-track">
             {[0, 1].map((copy) => (
@@ -61,8 +61,8 @@ export default function About() {
             <Tag>Mission & vision</Tag>
             <Heading text={'The vision\nwe follow'} />
             <div className="mission-cards">
-              <Reveal className="info-card" delay={0.1}><h3>Our mission</h3><p>To make video that respects the viewer’s time and the client’s goal, so brands can grow with clarity and confidence.</p></Reveal>
-              <Reveal className="info-card" delay={0.2}><h3>Our vision</h3><p>To be the creative partner that ambitious brands call first when an idea deserves to be seen.</p></Reveal>
+              <Reveal className="info-card" delay={0.1}><h3>Our mission</h3><p>To give every local business marketing that looks professional, stays consistent and brings real enquiries.</p></Reveal>
+              <Reveal className="info-card" delay={0.2}><h3>Our vision</h3><p>To be the marketing partner that businesses in Bharuch and Ankleshwar call first.</p></Reveal>
             </div>
           </div>
           <Picture name="pages/mission" className="mission-img" parallax={8} />
@@ -75,7 +75,7 @@ export default function About() {
           <div>
             <Tag>Our story</Tag>
             <Heading text={'Art meets\nadvertising'} />
-            <Reveal delay={0.2}><p className="lead">The name says it: cinema and art. We bring the craft of film to the practical world of ads, pages and product launches, and we judge the work by what it achieves.</p></Reveal>
+            <Reveal delay={0.2}><p className="lead">The name says it: cinema and art. We bring a film-maker’s eye to everyday marketing: posts, reels, shoots and ads for local businesses, judged by the enquiries they bring.</p></Reveal>
             <Picture name="pages/story-2" className="story-b" parallax={8} />
           </div>
         </div>

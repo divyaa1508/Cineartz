@@ -5,6 +5,8 @@
   .nav-bar { gap: 6px; }
   .nav-toggle, .nav-cta { width: 88px; }
   .nav-cta { font-size: 10px; letter-spacing: 0; }
+  .testi-stats li { padding: 10px 8px; }
+  .testi-stats span { font-size: 12px; hyphens: auto; }
 }
 
 /* 2K ultrawide and 4K screens */
@@ -16,7 +18,6 @@
   .display.sm { font-size: clamp(76px, 4vw, 130px); }
   .lead { max-width: 620px; }
   .who-text { max-width: 1400px; font-size: 62px; }
-  .cta { max-width: 2400px; }
   .btn { padding: 14px 20px; font-size: 14px; }
   .nav { max-width: 640px; }
   .nav.open { max-width: 1000px; }

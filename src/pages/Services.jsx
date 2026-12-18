@@ -8,13 +8,13 @@ const columns = [['services/explainer', 'hero/vr-blue', 'pages/retro-tv', 'hero/
 export default function Services() {
   return (
     <>
-      <Seo title="Services" description="Paid social ads, landing page videos, product explainers and brand content, planned and produced by CINEARTZ." />
+      <Seo title="Services" description="Social media management, graphic design, reels, photo and drone shoots, Meta Ads and Google Ads for businesses in Bharuch and Ankleshwar." />
       <section className="container svc-hero">
         <div>
           <Tag>Our services</Tag>
-          <Heading as="h1" size="" text={'Films with\na job\nto do'} delay={0.2} />
+          <Heading as="h1" size="" text={'Marketing with\na job\nto do'} delay={0.2} />
           <Reveal delay={0.5}>
-            <p className="lead">Ads, landing page films, explainers and brand stories. Choose one, or let us plan how they work together.</p>
+            <p className="lead">Social media, design, shoots and ads. Choose one service, or let us plan how they work together every month.</p>
             <Button to="/contact">Book a service</Button>
           </Reveal>
         </div>

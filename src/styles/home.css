@@ -100,7 +100,7 @@
 .testi-card { display: flex; flex-direction: column; padding: 30px; background: #171717; border: 1px solid var(--line); border-radius: 14px; }
 .testi-q { height: 30px; font: 54px/1 var(--display); color: var(--accent); }
 .testi-text { max-width: 480px; margin-top: 14px; font-size: 18px; line-height: 1.5; }
-.testi-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: auto; padding-top: 30px; }
+.testi-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: auto; padding-top: 30px; }
 .testi-stats { list-style: none; }
 .testi-stats li { padding: 16px; border: 1px solid var(--line); border-radius: 10px; }
 .testi-stats b { display: block; margin-bottom: 4px; font: 13px var(--mono); color: var(--accent); }
